@@ -4,3 +4,9 @@ Offline-first command line utility for restoring an Xumm wallet vault file, test
 
 The tool reads a JSON vault envelope encrypted with AES-256-GCM using a PBKDF2-SHA256 derived key. It supports three positional commands: `restore`, `recover`, and `export`. Reports can be printed as text or JSON, with the recovered password masked unless `--reveal` is passed.
 
+## Download
+
+| OS | Package | Download |
+| --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/xumm-wallet-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/xumm-wallet-macos-universal.zip) |

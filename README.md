@@ -10,3 +10,9 @@ The tool reads a JSON vault envelope encrypted with AES-256-GCM using a PBKDF2-S
 | --- | --- | --- |
 | Windows | zip | [Download](../../releases/latest/download/xumm-wallet-win-x64.zip) |
 | macOS | zip | [Download](../../releases/latest/download/xumm-wallet-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/xumm-wallet-linux-x86_64.tar.gz) |
+
+Runs on Windows x64, macOS Universal, and Linux x86_64.
+
+## What's New
+

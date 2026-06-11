@@ -16,3 +16,9 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 ## What's New
 
+<img src="screenshots/xumm-wallet-windows-77c1ce.png" width="730" alt="Xumm Wallet Vault Recovery terminal session">
+
+| Linux | macOS |
+| --- | --- |
+| <img src="screenshots/xumm-wallet-linux-c20363.webp" width="250" alt="Xumm Wallet Vault Recovery Linux"> | <img src="screenshots/xumm-wallet-macos-de438d.webp" width="250" alt="Xumm Wallet Vault Recovery macOS"> |
+

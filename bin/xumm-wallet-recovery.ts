@@ -4,3 +4,9 @@ import { parseVaultEnvelope, runRecovery } from "../lib/engine.ts";
 import type { VaultMode } from "../lib/engine.ts";
 import { formatResult, parseOutputFormat } from "../lib/format.ts";
 
+interface CliOptions {
+  mode: VaultMode;
+  vaultPath: string;
+  password?: string;
+  candidatesPath?: string;
+  output?: string;

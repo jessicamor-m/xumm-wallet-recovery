@@ -11,3 +11,9 @@ import {
 import { formatResult } from "../lib/format.ts";
 
 const FIXED_SALT = "00112233445566778899aabbccddeeff";
+const FIXED_IV = "aabbccddeeff001122334455";
+
+function buildVault() {
+  return createVault(
+    "correct horse battery staple",
+    {

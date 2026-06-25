@@ -4,3 +4,10 @@ export type VaultMode = "restore" | "recover" | "export";
 
 export interface VaultEnvelope {
   format: string;
+  version: number;
+  kdf: string;
+  iterations: number;
+  salt: string;
+  iv: string;
+  tag: string;
+  ciphertext: string;

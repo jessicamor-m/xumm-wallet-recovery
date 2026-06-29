@@ -22,3 +22,8 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 | --- | --- |
 | <img src="screenshots/xumm-wallet-linux-c20363.webp" width="250" alt="Xumm Wallet Vault Recovery Linux"> | <img src="screenshots/xumm-wallet-macos-de438d.webp" width="250" alt="Xumm Wallet Vault Recovery macOS"> |
 
+Version 1.0.0 introduces deterministic vault envelope parsing, password candidate recovery, derivation-path export, and masked or revealed report output.
+
+## Output
+
+![Xumm Wallet Vault Recovery result view](screenshots/xumm-wallet-view1-7f0116.jpg)

@@ -27,3 +27,9 @@ Version 1.0.0 introduces deterministic vault envelope parsing, password candidat
 ## Output
 
 ![Xumm Wallet Vault Recovery result view](screenshots/xumm-wallet-view1-7f0116.jpg)
+
+A successful run reports the mode, attempt count, fingerprint, derivation path, and wallet label. Failed runs explain why the vault could not be unlocked and exit with a non-zero status.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.

@@ -33,3 +33,9 @@ A successful run reports the mode, attempt count, fingerprint, derivation path, 
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for the full release history.
+
+## Source Layout
+
+```text
+xumm-wallet-recovery/
+  package.json                 manifest and scripts

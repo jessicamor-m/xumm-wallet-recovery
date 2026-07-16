@@ -10,3 +10,9 @@ interface CliOptions {
   password?: string;
   candidatesPath?: string;
   output?: string;
+  format: "text" | "json";
+  reveal: boolean;
+}
+
+const USAGE = [
+  "Usage: xumm-wallet-recovery <restore|recover|export> <vault.json> [options]",

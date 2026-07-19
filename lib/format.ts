@@ -10,3 +10,10 @@ function maskPassword(value: string): string {
 }
 
 export function formatText(result: RecoveryResult, reveal: boolean): string {
+  const lines: string[] = [];
+  lines.push(`mode: ${result.mode}`);
+  lines.push(`status: ${result.recovered ? "recovered" : "failed"}`);
+  lines.push(`attempts: ${result.attempts}`);
+  lines.push(`fingerprint: ${result.fingerprint}`);
+  if (result.derivationPath) {
+    lines.push(`derivation-path: ${result.derivationPath}`);

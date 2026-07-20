@@ -17,3 +17,9 @@ function buildVault() {
   return createVault(
     "correct horse battery staple",
     {
+      label: "primary",
+      network: "mainnet",
+      address: "rExampleVaultAddress",
+      derivationPath: "m/44'/144'/0'/0/0",
+    },
+    { iterations: 1000, salt: FIXED_SALT, iv: FIXED_IV, hint: "four words" },

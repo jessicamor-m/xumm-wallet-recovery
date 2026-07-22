@@ -11,3 +11,9 @@ export interface VaultEnvelope {
   iv: string;
   tag: string;
   ciphertext: string;
+  hint: string;
+  derivationPath: string;
+  fingerprint: string;
+}
+
+export interface VaultPayload {

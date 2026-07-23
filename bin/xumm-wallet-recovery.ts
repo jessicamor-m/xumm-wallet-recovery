@@ -16,3 +16,9 @@ interface CliOptions {
 
 const USAGE = [
   "Usage: xumm-wallet-recovery <restore|recover|export> <vault.json> [options]",
+  "",
+  "Options:",
+  "  --password <value>        Password for restore or export",
+  "  --candidates <file>       Newline-separated candidate passwords for recover",
+  "  --format <text|json>      Output format (default: text)",
+  "  --out <file>              Write report to a file instead of stdout",

@@ -23,3 +23,10 @@ function buildVault() {
       derivationPath: "m/44'/144'/0'/0/0",
     },
     { iterations: 1000, salt: FIXED_SALT, iv: FIXED_IV, hint: "four words" },
+  );
+}
+
+test("restores a vault with the right password and rejects a wrong one", () => {
+  const envelope = buildVault();
+  const roundTrip = parseVaultEnvelope(JSON.stringify(envelope));
+

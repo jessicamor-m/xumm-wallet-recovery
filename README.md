@@ -39,3 +39,9 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 ```text
 xumm-wallet-recovery/
   package.json                 manifest and scripts
+  tsconfig.json                strict TypeScript configuration
+  bin/xumm-wallet-recovery.ts  positional CLI entry point
+  lib/engine.ts                vault restore, recovery and export logic
+  lib/format.ts                text and JSON report formatting
+  test/engine.test.ts          unit tests for engine behavior
+```

@@ -17,3 +17,9 @@ export function formatText(result: RecoveryResult, reveal: boolean): string {
   lines.push(`fingerprint: ${result.fingerprint}`);
   if (result.derivationPath) {
     lines.push(`derivation-path: ${result.derivationPath}`);
+  }
+  if (result.password !== undefined) {
+    lines.push(`password: ${reveal ? result.password : maskPassword(result.password)}`);
+  }
+  if (result.payload) {
+    lines.push(`label: ${result.payload.label}`);

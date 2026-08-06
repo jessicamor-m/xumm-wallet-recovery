@@ -45,3 +45,9 @@ xumm-wallet-recovery/
   lib/format.ts                text and JSON report formatting
   test/engine.test.ts          unit tests for engine behavior
 ```
+
+Run the test suite with `node --test` after compiling, or use the package script `node --experimental-strip-types --test`. Syntax-check the entry point with `node --experimental-strip-types --check bin/xumm-wallet-recovery.ts`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -17,3 +17,9 @@ export interface VaultEnvelope {
 }
 
 export interface VaultPayload {
+  label: string;
+  network: string;
+  address: string;
+  derivationPath: string;
+  fingerprint: string;
+}

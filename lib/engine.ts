@@ -23,3 +23,10 @@ export interface VaultPayload {
   derivationPath: string;
   fingerprint: string;
 }
+
+export interface RecoveryResult {
+  mode: VaultMode;
+  recovered: boolean;
+  attempts: number;
+  password?: string;
+  payload?: VaultPayload;

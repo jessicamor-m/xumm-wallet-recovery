@@ -28,3 +28,9 @@ const USAGE = [
   "  xumm-wallet-recovery restore vault.json --password 'my vault phrase'",
   "  xumm-wallet-recovery recover vault.json --candidates candidates.txt --reveal",
   "  xumm-wallet-recovery export vault.json --password 'my vault phrase' --format json",
+].join("\n");
+
+function parseArgs(argv: string[]): CliOptions {
+  if (argv.length < 2) {
+    throw new Error("missing command or vault path");
+  }

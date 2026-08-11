@@ -23,3 +23,9 @@ export function formatText(result: RecoveryResult, reveal: boolean): string {
   }
   if (result.payload) {
     lines.push(`label: ${result.payload.label}`);
+    lines.push(`network: ${result.payload.network}`);
+    lines.push(`address: ${result.payload.address}`);
+  }
+  lines.push(`message: ${result.message}`);
+  return `${lines.join("\n")}\n`;
+}

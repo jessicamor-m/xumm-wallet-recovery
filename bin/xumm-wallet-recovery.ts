@@ -34,3 +34,9 @@ function parseArgs(argv: string[]): CliOptions {
   if (argv.length < 2) {
     throw new Error("missing command or vault path");
   }
+  const mode = argv[0] as VaultMode;
+  if (mode !== "restore" && mode !== "recover" && mode !== "export") {
+    throw new Error(`unknown command: ${argv[0]}`);
+  }
+  const vaultPath = argv[1];
+  const options: CliOptions = { mode, vaultPath, format: "text", reveal: false };

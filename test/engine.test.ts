@@ -30,3 +30,9 @@ test("restores a vault with the right password and rejects a wrong one", () => {
   const envelope = buildVault();
   const roundTrip = parseVaultEnvelope(JSON.stringify(envelope));
 
+  const ok = restoreVault(roundTrip, "correct horse battery staple");
+  assert.equal(ok.recovered, true);
+  assert.equal(ok.payload?.address, "rExampleVaultAddress");
+  assert.equal(ok.derivationPath, "m/44'/144'/0'/0/0");
+
+  const bad = restoreVault(roundTrip, "wrong phrase entirely");

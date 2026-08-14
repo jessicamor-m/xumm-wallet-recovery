@@ -29,3 +29,9 @@ export function formatText(result: RecoveryResult, reveal: boolean): string {
   lines.push(`message: ${result.message}`);
   return `${lines.join("\n")}\n`;
 }
+
+export function formatJson(result: RecoveryResult, reveal: boolean): string {
+  const safe: RecoveryResult = { ...result };
+  if (!reveal && safe.password !== undefined) {
+    safe.password = maskPassword(safe.password);
+  }

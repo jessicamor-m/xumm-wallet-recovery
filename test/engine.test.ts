@@ -36,3 +36,9 @@ test("restores a vault with the right password and rejects a wrong one", () => {
   assert.equal(ok.derivationPath, "m/44'/144'/0'/0/0");
 
   const bad = restoreVault(roundTrip, "wrong phrase entirely");
+  assert.equal(bad.recovered, false);
+  assert.equal(bad.payload, undefined);
+  assert.equal(decryptVault(roundTrip, "wrong phrase entirely"), null);
+});
+
+test("recovers a password from candidates and exports the derivation path", () => {

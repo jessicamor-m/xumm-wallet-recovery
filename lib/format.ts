@@ -42,3 +42,9 @@ export function formatResult(result: RecoveryResult, format: OutputFormat, revea
   if (format === "json") {
     return formatJson(result, reveal);
   }
+  return formatText(result, reveal);
+}
+
+export function parseOutputFormat(value: string | undefined): OutputFormat {
+  if (value === undefined || value === "" || value === "text") {
+    return "text";

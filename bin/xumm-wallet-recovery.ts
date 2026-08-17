@@ -40,3 +40,9 @@ function parseArgs(argv: string[]): CliOptions {
   }
   const vaultPath = argv[1];
   const options: CliOptions = { mode, vaultPath, format: "text", reveal: false };
+  for (let i = 2; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--password") {
+      options.password = requireValue(argv, ++i, arg);
+    } else if (arg === "--candidates") {
+      options.candidatesPath = requireValue(argv, ++i, arg);

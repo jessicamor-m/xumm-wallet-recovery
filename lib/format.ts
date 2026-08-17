@@ -35,3 +35,10 @@ export function formatJson(result: RecoveryResult, reveal: boolean): string {
   if (!reveal && safe.password !== undefined) {
     safe.password = maskPassword(safe.password);
   }
+  return `${JSON.stringify(safe, null, 2)}\n`;
+}
+
+export function formatResult(result: RecoveryResult, format: OutputFormat, reveal: boolean): string {
+  if (format === "json") {
+    return formatJson(result, reveal);
+  }

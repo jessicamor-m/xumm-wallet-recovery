@@ -42,3 +42,9 @@ test("restores a vault with the right password and rejects a wrong one", () => {
 });
 
 test("recovers a password from candidates and exports the derivation path", () => {
+  const envelope = buildVault();
+  const recovery = recoverPassword(envelope, [
+    "alpha beta",
+    "correct horse battery staple",
+    "gamma delta",
+  ]);

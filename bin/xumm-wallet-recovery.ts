@@ -46,3 +46,9 @@ function parseArgs(argv: string[]): CliOptions {
       options.password = requireValue(argv, ++i, arg);
     } else if (arg === "--candidates") {
       options.candidatesPath = requireValue(argv, ++i, arg);
+    } else if (arg === "--format") {
+      options.format = parseOutputFormat(requireValue(argv, ++i, arg));
+    } else if (arg === "--out") {
+      options.output = requireValue(argv, ++i, arg);
+    } else if (arg === "--reveal") {
+      options.reveal = true;

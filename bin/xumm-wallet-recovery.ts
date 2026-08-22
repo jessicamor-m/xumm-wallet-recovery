@@ -52,3 +52,10 @@ function parseArgs(argv: string[]): CliOptions {
       options.output = requireValue(argv, ++i, arg);
     } else if (arg === "--reveal") {
       options.reveal = true;
+    } else if (arg === "--help" || arg === "-h") {
+      process.stdout.write(`${USAGE}\n`);
+      process.exit(0);
+    } else {
+      throw new Error(`unknown option: ${arg}`);
+    }
+  }

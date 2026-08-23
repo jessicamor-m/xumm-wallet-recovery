@@ -59,3 +59,9 @@ function parseArgs(argv: string[]): CliOptions {
       throw new Error(`unknown option: ${arg}`);
     }
   }
+  if ((mode === "restore" || mode === "export") && options.password === undefined) {
+    throw new Error(`--password is required for ${mode}`);
+  }
+  if (mode === "recover" && options.candidatesPath === undefined) {
+    throw new Error("--candidates is required for recover");
+  }

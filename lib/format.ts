@@ -48,3 +48,9 @@ export function formatResult(result: RecoveryResult, format: OutputFormat, revea
 export function parseOutputFormat(value: string | undefined): OutputFormat {
   if (value === undefined || value === "" || value === "text") {
     return "text";
+  }
+  if (value === "json") {
+    return "json";
+  }
+  throw new Error(`unsupported output format: ${value}`);
+}

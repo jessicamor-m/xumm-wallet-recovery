@@ -48,3 +48,10 @@ test("recovers a password from candidates and exports the derivation path", () =
     "correct horse battery staple",
     "gamma delta",
   ]);
+  assert.equal(recovery.recovered, true);
+  assert.equal(recovery.attempts, 2);
+  assert.equal(recovery.password, "correct horse battery staple");
+
+  const exported = exportDerivationPath(envelope, "correct horse battery staple");
+  assert.equal(exported.recovered, true);
+  assert.equal(exported.derivationPath, "m/44'/144'/0'/0/0");

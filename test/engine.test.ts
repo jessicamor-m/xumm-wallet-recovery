@@ -55,3 +55,9 @@ test("recovers a password from candidates and exports the derivation path", () =
   const exported = exportDerivationPath(envelope, "correct horse battery staple");
   assert.equal(exported.recovered, true);
   assert.equal(exported.derivationPath, "m/44'/144'/0'/0/0");
+  assert.equal(exported.fingerprint, envelope.fingerprint);
+
+  const masked = formatResult(exported, "text", false);
+  assert.match(masked, /derivation-path: m\/44'\/144'\/0'\/0\/0/);
+  assert.doesNotMatch(masked, /correct horse battery staple/);
+});

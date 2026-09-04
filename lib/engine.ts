@@ -30,3 +30,9 @@ export interface RecoveryResult {
   attempts: number;
   password?: string;
   payload?: VaultPayload;
+  derivationPath?: string;
+  fingerprint: string;
+  message: string;
+}
+
+const FORMAT = "xumm-vault-v1";

@@ -65,3 +65,9 @@ function parseArgs(argv: string[]): CliOptions {
   if (mode === "recover" && options.candidatesPath === undefined) {
     throw new Error("--candidates is required for recover");
   }
+  return options;
+}
+
+function requireValue(argv: string[], index: number, flag: string): string {
+  const value = argv[index];
+  if (value === undefined || value.startsWith("--")) {

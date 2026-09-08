@@ -71,3 +71,9 @@ function parseArgs(argv: string[]): CliOptions {
 function requireValue(argv: string[], index: number, flag: string): string {
   const value = argv[index];
   if (value === undefined || value.startsWith("--")) {
+    throw new Error(`missing value for ${flag}`);
+  }
+  return value;
+}
+
+function readCandidates(filePath: string): string[] {

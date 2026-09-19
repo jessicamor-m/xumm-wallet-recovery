@@ -77,3 +77,9 @@ function requireValue(argv: string[], index: number, flag: string): string {
 }
 
 function readCandidates(filePath: string): string[] {
+  return readFileSync(filePath, "utf8")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+}
+

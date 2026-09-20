@@ -36,3 +36,9 @@ export interface RecoveryResult {
 }
 
 const FORMAT = "xumm-vault-v1";
+const DEFAULT_ITERATIONS = 120000;
+const DEFAULT_PATH = "m/44'/144'/0'/0/0";
+const KEY_LENGTH = 32;
+const IV_LENGTH = 12;
+
+export function sha256Hex(input: string): string {

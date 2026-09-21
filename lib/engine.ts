@@ -42,3 +42,10 @@ const KEY_LENGTH = 32;
 const IV_LENGTH = 12;
 
 export function sha256Hex(input: string): string {
+  return createHash("sha256").update(input, "utf8").digest("hex");
+}
+
+export function deriveKey(password: string, salt: string, iterations: number): Buffer {
+  return pbkdf2Sync(password, Buffer.from(salt, "hex"), iterations, KEY_LENGTH, "sha256");
+}
+

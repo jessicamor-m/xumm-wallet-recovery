@@ -49,3 +49,9 @@ export function deriveKey(password: string, salt: string, iterations: number): B
   return pbkdf2Sync(password, Buffer.from(salt, "hex"), iterations, KEY_LENGTH, "sha256");
 }
 
+export function fingerprintFor(seed: string, derivationPath: string): string {
+  return sha256Hex(`${seed}|${derivationPath}`).slice(0, 16);
+}
+
+export function normalizePath(path: string): string {
+  const trimmed = path.trim();

@@ -55,3 +55,9 @@ export function fingerprintFor(seed: string, derivationPath: string): string {
 
 export function normalizePath(path: string): string {
   const trimmed = path.trim();
+  if (!/^m(\/\d+'?)+$/.test(trimmed)) {
+    throw new Error(`invalid derivation path: ${path}`);
+  }
+  return trimmed;
+}
+

@@ -61,3 +61,10 @@ export function normalizePath(path: string): string {
   return trimmed;
 }
 
+export function createVault(
+  password: string,
+  payload: Omit<VaultPayload, "fingerprint">,
+  options: { iterations?: number; salt?: string; iv?: string; hint?: string } = {},
+): VaultEnvelope {
+  const iterations = options.iterations ?? DEFAULT_ITERATIONS;
+  const salt = options.salt ?? randomBytes(16).toString("hex");

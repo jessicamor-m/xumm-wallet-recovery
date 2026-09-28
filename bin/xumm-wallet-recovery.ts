@@ -83,3 +83,9 @@ function readCandidates(filePath: string): string[] {
     .filter((line) => line.length > 0);
 }
 
+function main(): number {
+  let options: CliOptions;
+  try {
+    options = parseArgs(process.argv.slice(2));
+  } catch (error) {
+    process.stderr.write(`error: ${(error as Error).message}\n\n${USAGE}\n`);

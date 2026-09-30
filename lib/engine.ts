@@ -68,3 +68,9 @@ export function createVault(
 ): VaultEnvelope {
   const iterations = options.iterations ?? DEFAULT_ITERATIONS;
   const salt = options.salt ?? randomBytes(16).toString("hex");
+  const iv = options.iv ?? randomBytes(IV_LENGTH).toString("hex");
+  const derivationPath = normalizePath(payload.derivationPath || DEFAULT_PATH);
+  const fingerprint = fingerprintFor(payload.address, derivationPath);
+  const fullPayload: VaultPayload = { ...payload, derivationPath, fingerprint };
+  const key = deriveKey(password, salt, iterations);
+  const cipher = createCipheriv("aes-256-gcm", key, Buffer.from(iv, "hex"));

@@ -74,3 +74,9 @@ export function createVault(
   const fullPayload: VaultPayload = { ...payload, derivationPath, fingerprint };
   const key = deriveKey(password, salt, iterations);
   const cipher = createCipheriv("aes-256-gcm", key, Buffer.from(iv, "hex"));
+  const ciphertext = Buffer.concat([
+    cipher.update(JSON.stringify(fullPayload), "utf8"),
+    cipher.final(),
+  ]).toString("hex");
+  return {
+    format: FORMAT,

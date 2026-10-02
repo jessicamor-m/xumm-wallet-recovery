@@ -80,3 +80,10 @@ export function createVault(
   ]).toString("hex");
   return {
     format: FORMAT,
+    version: 1,
+    kdf: "pbkdf2-sha256",
+    iterations,
+    salt,
+    iv,
+    tag: cipher.getAuthTag().toString("hex"),
+    ciphertext,

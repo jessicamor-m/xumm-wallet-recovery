@@ -87,3 +87,9 @@ export function createVault(
     iv,
     tag: cipher.getAuthTag().toString("hex"),
     ciphertext,
+    hint: options.hint ?? "",
+    derivationPath,
+    fingerprint,
+  };
+}
+

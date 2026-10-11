@@ -93,3 +93,9 @@ export function createVault(
   };
 }
 
+export function decryptVault(envelope: VaultEnvelope, password: string): VaultPayload | null {
+  try {
+    const key = deriveKey(password, envelope.salt, envelope.iterations);
+    const decipher = createDecipheriv("aes-256-gcm", key, Buffer.from(envelope.iv, "hex"));
+    decipher.setAuthTag(Buffer.from(envelope.tag, "hex"));
+    const plaintext = Buffer.concat([

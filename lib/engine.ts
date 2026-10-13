@@ -99,3 +99,10 @@ export function decryptVault(envelope: VaultEnvelope, password: string): VaultPa
     const decipher = createDecipheriv("aes-256-gcm", key, Buffer.from(envelope.iv, "hex"));
     decipher.setAuthTag(Buffer.from(envelope.tag, "hex"));
     const plaintext = Buffer.concat([
+      decipher.update(Buffer.from(envelope.ciphertext, "hex")),
+      decipher.final(),
+    ]).toString("utf8");
+    const parsed = JSON.parse(plaintext) as VaultPayload;
+    if (parsed.fingerprint !== envelope.fingerprint) {
+      return null;
+    }

@@ -89,3 +89,9 @@ function main(): number {
     options = parseArgs(process.argv.slice(2));
   } catch (error) {
     process.stderr.write(`error: ${(error as Error).message}\n\n${USAGE}\n`);
+    return 2;
+  }
+
+  let envelope;
+  try {
+    envelope = parseVaultEnvelope(readFileSync(options.vaultPath, "utf8"));

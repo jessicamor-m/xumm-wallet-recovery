@@ -101,3 +101,9 @@ function main(): number {
   }
 
   const candidates = options.candidatesPath ? readCandidates(options.candidatesPath) : [];
+  const result = runRecovery(options.mode, envelope, options.password, candidates);
+  const report = formatResult(result, options.format, options.reveal);
+
+  if (options.output) {
+    writeFileSync(options.output, report, "utf8");
+  } else {

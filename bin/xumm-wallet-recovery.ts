@@ -95,3 +95,9 @@ function main(): number {
   let envelope;
   try {
     envelope = parseVaultEnvelope(readFileSync(options.vaultPath, "utf8"));
+  } catch (error) {
+    process.stderr.write(`error: cannot read vault: ${(error as Error).message}\n`);
+    return 1;
+  }
+
+  const candidates = options.candidatesPath ? readCandidates(options.candidatesPath) : [];

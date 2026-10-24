@@ -106,3 +106,9 @@ export function decryptVault(envelope: VaultEnvelope, password: string): VaultPa
     if (parsed.fingerprint !== envelope.fingerprint) {
       return null;
     }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+

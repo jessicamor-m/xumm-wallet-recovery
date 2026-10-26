@@ -107,3 +107,9 @@ function main(): number {
   if (options.output) {
     writeFileSync(options.output, report, "utf8");
   } else {
+    process.stdout.write(report);
+  }
+  return result.recovered ? 0 : 1;
+}
+
+process.exitCode = main();

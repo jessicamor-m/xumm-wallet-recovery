@@ -112,3 +112,9 @@ export function decryptVault(envelope: VaultEnvelope, password: string): VaultPa
   }
 }
 
+export function parseVaultEnvelope(raw: string): VaultEnvelope {
+  const parsed = JSON.parse(raw) as Partial<VaultEnvelope>;
+  const required: Array<keyof VaultEnvelope> = [
+    "format",
+    "version",
+    "kdf",

@@ -124,3 +124,10 @@ export function parseVaultEnvelope(raw: string): VaultEnvelope {
     "tag",
     "ciphertext",
     "hint",
+    "derivationPath",
+    "fingerprint",
+  ];
+  for (const field of required) {
+    if (parsed[field] === undefined) {
+      throw new Error(`vault envelope missing field: ${field}`);
+    }

@@ -131,3 +131,9 @@ export function parseVaultEnvelope(raw: string): VaultEnvelope {
     if (parsed[field] === undefined) {
       throw new Error(`vault envelope missing field: ${field}`);
     }
+  }
+  if (parsed.format !== FORMAT || parsed.version !== 1) {
+    throw new Error(`unsupported vault format: ${String(parsed.format)} v${String(parsed.version)}`);
+  }
+  if (parsed.kdf !== "pbkdf2-sha256") {
+    throw new Error(`unsupported kdf: ${String(parsed.kdf)}`);

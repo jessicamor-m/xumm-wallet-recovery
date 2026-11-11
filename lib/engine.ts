@@ -137,3 +137,9 @@ export function parseVaultEnvelope(raw: string): VaultEnvelope {
   }
   if (parsed.kdf !== "pbkdf2-sha256") {
     throw new Error(`unsupported kdf: ${String(parsed.kdf)}`);
+  }
+  if (typeof parsed.iterations !== "number" || parsed.iterations < 1000) {
+    throw new Error("vault iterations must be at least 1000");
+  }
+  return parsed as VaultEnvelope;
+}

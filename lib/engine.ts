@@ -143,3 +143,10 @@ export function parseVaultEnvelope(raw: string): VaultEnvelope {
   }
   return parsed as VaultEnvelope;
 }
+
+export function restoreVault(envelope: VaultEnvelope, password: string): RecoveryResult {
+  const payload = decryptVault(envelope, password);
+  if (!payload) {
+    return {
+      mode: "restore",
+      recovered: false,

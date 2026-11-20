@@ -150,3 +150,9 @@ export function restoreVault(envelope: VaultEnvelope, password: string): Recover
     return {
       mode: "restore",
       recovered: false,
+      attempts: 1,
+      fingerprint: envelope.fingerprint,
+      message: "restore failed: password does not unlock this vault",
+    };
+  }
+  return {

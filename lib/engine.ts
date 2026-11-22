@@ -156,3 +156,9 @@ export function restoreVault(envelope: VaultEnvelope, password: string): Recover
     };
   }
   return {
+    mode: "restore",
+    recovered: true,
+    attempts: 1,
+    password,
+    payload,
+    derivationPath: payload.derivationPath,

@@ -162,3 +162,10 @@ export function restoreVault(envelope: VaultEnvelope, password: string): Recover
     password,
     payload,
     derivationPath: payload.derivationPath,
+    fingerprint: payload.fingerprint,
+    message: "vault restored",
+  };
+}
+
+export function recoverPassword(envelope: VaultEnvelope, candidates: string[]): RecoveryResult {
+  let attempts = 0;

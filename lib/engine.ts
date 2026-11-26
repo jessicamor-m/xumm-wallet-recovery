@@ -169,3 +169,9 @@ export function restoreVault(envelope: VaultEnvelope, password: string): Recover
 
 export function recoverPassword(envelope: VaultEnvelope, candidates: string[]): RecoveryResult {
   let attempts = 0;
+  for (const candidate of candidates) {
+    attempts += 1;
+    const payload = decryptVault(envelope, candidate);
+    if (payload) {
+      return {
+        mode: "recover",

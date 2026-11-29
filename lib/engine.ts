@@ -175,3 +175,9 @@ export function recoverPassword(envelope: VaultEnvelope, candidates: string[]): 
     if (payload) {
       return {
         mode: "recover",
+        recovered: true,
+        attempts,
+        password: candidate,
+        payload,
+        derivationPath: payload.derivationPath,
+        fingerprint: payload.fingerprint,

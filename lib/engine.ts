@@ -181,3 +181,10 @@ export function recoverPassword(envelope: VaultEnvelope, candidates: string[]): 
         payload,
         derivationPath: payload.derivationPath,
         fingerprint: payload.fingerprint,
+        message: `password recovered after ${attempts} attempt(s)`,
+      };
+    }
+  }
+  return {
+    mode: "recover",
+    recovered: false,

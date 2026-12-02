@@ -188,3 +188,9 @@ export function recoverPassword(envelope: VaultEnvelope, candidates: string[]): 
   return {
     mode: "recover",
     recovered: false,
+    attempts,
+    fingerprint: envelope.fingerprint,
+    message: `no candidate password unlocked the vault (${attempts} tried)`,
+  };
+}
+

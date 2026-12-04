@@ -194,3 +194,9 @@ export function recoverPassword(envelope: VaultEnvelope, candidates: string[]): 
   };
 }
 
+export function exportDerivationPath(envelope: VaultEnvelope, password: string): RecoveryResult {
+  const payload = decryptVault(envelope, password);
+  if (!payload) {
+    return {
+      mode: "export",
+      recovered: false,

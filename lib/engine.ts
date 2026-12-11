@@ -200,3 +200,10 @@ export function exportDerivationPath(envelope: VaultEnvelope, password: string):
     return {
       mode: "export",
       recovered: false,
+      attempts: 1,
+      fingerprint: envelope.fingerprint,
+      message: "export failed: password does not unlock this vault",
+    };
+  }
+  const derivationPath = normalizePath(payload.derivationPath || envelope.derivationPath);
+  return {

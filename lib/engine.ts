@@ -207,3 +207,9 @@ export function exportDerivationPath(envelope: VaultEnvelope, password: string):
   }
   const derivationPath = normalizePath(payload.derivationPath || envelope.derivationPath);
   return {
+    mode: "export",
+    recovered: true,
+    attempts: 1,
+    password,
+    payload,
+    derivationPath,

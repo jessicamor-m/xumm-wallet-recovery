@@ -213,3 +213,9 @@ export function exportDerivationPath(envelope: VaultEnvelope, password: string):
     password,
     payload,
     derivationPath,
+    fingerprint: payload.fingerprint,
+    message: `derivation path exported: ${derivationPath}`,
+  };
+}
+
+export function runRecovery(

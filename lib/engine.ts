@@ -219,3 +219,10 @@ export function exportDerivationPath(envelope: VaultEnvelope, password: string):
 }
 
 export function runRecovery(
+  mode: VaultMode,
+  envelope: VaultEnvelope,
+  password?: string,
+  candidates: string[] = [],
+): RecoveryResult {
+  if (mode === "restore") {
+    return restoreVault(envelope, password ?? "");

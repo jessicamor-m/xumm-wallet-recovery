@@ -226,3 +226,9 @@ export function runRecovery(
 ): RecoveryResult {
   if (mode === "restore") {
     return restoreVault(envelope, password ?? "");
+  }
+  if (mode === "recover") {
+    return recoverPassword(envelope, candidates);
+  }
+  return exportDerivationPath(envelope, password ?? "");
+}
